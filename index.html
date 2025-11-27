@@ -1,0 +1,48 @@
+inputDot();
+          break;
+        case 'sign':
+          toggleSign();
+          break;
+        case 'percent':
+          percent();
+          break;
+        case 'backspace':
+          backspace();
+          break;
+        case 'equal':
+          calculate();
+          break;
+      }
+    });
+
+    // Клавиатура (для удобства на компе)
+    window.addEventListener('keydown', (e) => {
+      const key = e.key;
+
+      if (!isNaN(key) && key !== ' ') {
+        inputNumber(key);
+      } else if (key === '.') {
+        inputDot();
+      } else if (key === '+') {
+        chooseOperator('+');
+      } else if (key === '-') {
+        chooseOperator('-');
+      } else if (key === '*' || key === 'x') {
+        chooseOperator('×');
+      } else if (key === '/') {
+        chooseOperator('÷');
+      } else if (key === 'Enter' || key === '=') {
+        e.preventDefault();
+        calculate();
+      } else if (key === 'Backspace') {
+        backspace();
+      } else if (key.toLowerCase() === 'c') {
+        clearAll();
+      }
+    });
+
+    // стартовое обновление
+    updateDisplay();
+  </script>
+</body>
+</html>
